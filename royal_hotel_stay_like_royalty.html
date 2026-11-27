@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROYAL HOTEL — Stay Like Royalty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       ROYAL HOTEL — BLACK & GOLD LUXURY DESIGN SYSTEM
+    ========================================================================= */
+    :root {
+      --bg-obsidian: #070709;
+      --bg-surface: #0f0f14;
+      --bg-card: rgba(18, 18, 25, 0.9);
+      --bg-glass: rgba(12, 12, 17, 0.82);
+      --gold-light: #f7e49c;
+      --gold-primary: #d4af37;
+      --gold-deep: #967217;
+      --gold-gradient: linear-gradient(135deg, #f6de92 0%, #d4af37 52%, #987318 100%);
+      --gold-border: rgba(212, 175, 55, 0.36);
+      --gold-glow: 0 0 32px rgba(212, 175, 55, 0.24);
+      --text-primary: #f9f7f2;
+      --text-muted: #b6b0a2;
+      --success: #34c77b;
+      --warning: #eab308;
+      --danger: #ef5350;
+      --info: #38bdf8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    .container {
+      width: min(1300px, 92%);
+      margin: 0 auto;
+    }
+
+    .gold-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* =========================================================================
+       HEADER & NAVIGATION
+    ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      line-height: 1.05;
+    }
+
+    .brand-tagline {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 0.28rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .main-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      background: var(--gold-gradient);
+      color: #08080a;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-pill);
+      padding: 0.18rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.34rem 0.62rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--gold-gradient);
+      color: #08080a;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #08080a;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.72rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      box-shadow: var(--gold-glow);
+      transition: var(--transition);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: rgba(16, 16, 22, 0.7);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-primary);
+      border-radius: var(--radius-pill);
+      padding: 0.68rem 1.3rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.78rem;
+      font-size: 0.78rem;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-sm:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       HERO SECTION & ANIMATED IMAGE SLIDER
+    ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 4.5rem 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.07);
+      transition: opacity 1.1s ease, transform 7s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(95deg, rgba(7, 7, 9, 0.94) 0%, rgba(7, 7, 9, 0.76) 54%, rgba(7, 7, 9, 0.58) 100%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding: 0.38rem 1rem;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-pill);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.9vw, 4.35rem);
+      line-height: 1.08;
+      margin-bottom: 1.15rem;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      color: #e2ddd2;
+      font-size: 1.08rem;
+      max-width: 560px;
+      margin-bottom: 1.9rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .slider-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .slider-dot {
+      width: 28px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.26);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .slider-dot.active {
+      width: 52px;
+      background: var(--gold-gradient);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Booking Widget */
+    .booking-widget {
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 1.9rem;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8), var(--gold-glow);
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.3rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .widget-header h2 {
+      font-size: 1.65rem;
+      color: var(--gold-light);
+    }
+
+    .form-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 12px;
+      padding: 0.72rem 0.9rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .form-control option {
+      background: #14141b;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       SECTIONS, AMENITIES & ROOMS
+    ========================================================================= */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-alt {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-eyebrow {
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .amenity-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: var(--radius-md);
+      padding: 1.55rem 1.3rem;
+      transition: var(--transition);
+    }
+
+    .amenity-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--gold-glow);
+    }
+
+    .amenity-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .amenity-card h3 {
+      font-size: 1.32rem;
+      color: var(--gold-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .amenity-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Rooms Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.9rem;
+    }
+
+    .room-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .room-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.7), var(--gold-glow);
+    }
+
+    .room-media {
+      position: relative;
+      height: 235px;
+      overflow: hidden;
+    }
+
+    .room-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .room-card:hover .room-media img {
+      transform: scale(1.06);
+    }
+
+    .room-badge {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      background: rgba(7, 7, 9, 0.88);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .room-avail-pill {
+      position: absolute;
+      bottom: 0.8rem;
+      left: 0.9rem;
+      background: rgba(7, 7, 9, 0.88);
+      color: var(--success);
+      border: 1px solid rgba(52, 199, 123, 0.45);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.24rem 0.7rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .room-avail-pill.sold-out {
+      color: var(--danger);
+      border-color: rgba(239, 83, 80, 0.5);
+    }
+
+    .room-body {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .room-body h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .room-meta {
+      display: flex;
+      gap: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .room-desc {
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      margin-bottom: 1rem;
+    }
+
+    .room-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .room-tag {
+      font-size: 0.73rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      color: #dad5c8;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .room-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .room-price {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .room-price small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       ABOUT US, REVIEWS & CONTACT
+    ========================================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8rem;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2.6rem;
+    }
+
+    .about-image {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      height: 380px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.6rem;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 0.95rem;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      color: var(--gold-light);
+    }
+
+    .stat-box span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 1.55rem;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .reviewer-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold-primary);
+    }
+
+    .review-badge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-sample {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+    }
+
+    .badge-verified {
+      background: rgba(52, 199, 123, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(52, 199, 123, 0.45);
+    }
+
+    .stars {
+      color: var(--gold-primary);
+      letter-spacing: 2px;
+      margin-bottom: 0.55rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.4rem;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1.3rem 0;
+    }
+
+    .social-pill {
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: var(--transition);
+    }
+
+    .social-pill:hover {
+      background: var(--gold-gradient);
+      color: #08080a;
+      font-weight: 700;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 230px;
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      margin-top: 0.75rem;
+    }
+
+    /* =========================================================================
+       MODALS, ADMIN DASHBOARD & TOAST
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #121218;
+      border: 1px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      width: min(560px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.9rem;
+      box-shadow: 0 25px 75px rgba(0, 0, 0, 0.88);
+    }
+
+    .modal-card.wide {
+      width: min(980px, 100%);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.65rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .receipt-box {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin: 0.9rem 0 1.2rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .test-mode-banner {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      margin-top: 0.85rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .kpi-card small {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      display: block;
+    }
+
+    .kpi-card strong {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .admin-tab-btn {
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--gold-gradient);
+      color: #08080a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.55rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    th {
+      color: var(--gold-light);
+    }
+
+    .status-pill {
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      max-width: 390px;
+      background: #171720;
+      border: 1px solid var(--gold-primary);
+      color: var(--text-primary);
+      padding: 0.9rem 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      z-index: 3000;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--gold-border);
+      padding: 2rem 0;
+      background: #050507;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 4%;
+        right: 4%;
+        flex-direction: column;
+        background: #121218;
+        border-radius: 16px;
+        padding: 0.75rem;
+      }
+      .main-nav.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       HEADER
+  ======================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Royal Hotel Home">
+        <svg width="38" height="32" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 32L8 12L18 22L24 7L30 22L40 12L44 32H4Z" fill="url(#royalCrownGrad)" stroke="#F7E49C" stroke-width="1.5"/>
+          <rect x="6" y="34" width="36" height="3.5" rx="1.75" fill="url(#royalCrownGrad)"/>
+          <circle cx="24" cy="4" r="2.5" fill="#F7E49C"/>
+          <circle cx="8" cy="9" r="2" fill="#F7E49C"/>
+          <circle cx="40" cy="9" r="2" fill="#F7E49C"/>
+          <defs>
+            <linearGradient id="royalCrownGrad" x1="4" y1="7" x2="44" y2="37" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F7E49C"/>
+              <stop offset="0.5" stop-color="#D4AF37"/>
+              <stop offset="1" stop-color="#967217"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="brand-title">ROYAL HOTEL</div>
+          <div class="brand-tagline">Stay Like Royalty</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="#home" class="active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#rooms" data-i18n="nav_rooms">Xonalar</a>
+        <a href="#amenities" data-i18n="nav_amenities">Qulayliklar</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#reviews" data-i18n="nav_reviews">Mijozlar fikri</a>
+        <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn-outline" id="openAdminBtn" data-i18n="btn_login">Kirish</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       HERO SECTION WITH ANIMATED IMAGE SLIDER & BOOKING WIDGET
+  ======================================================================= -->
+  <section id="home" class="hero">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=85');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=85');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">♛ ROYAL HOTEL — STAY LIKE ROYALTY</div>
+        <h1 data-i18n="hero_title">Royal Hotel — Qulaylik va hashamat bir joyda</h1>
+        <p class="hero-lead" data-i18n="hero_subtitle">
+          Eng yaxshi dam olish, qulay sharoit va professional xizmat siz uchun!
+        </p>
+        <div class="hero-cta-group">
+          <a href="#rooms" class="btn-gold" data-i18n="cta_book">Xonani bron qilish →</a>
+          <a href="#rooms" class="btn-outline" data-i18n="cta_explore">Xonalarni ko‘rish</a>
+        </div>
+        <div class="slider-bar" aria-label="Hero Slide Selector">
+          <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <aside class="booking-widget" aria-label="Room Availability Search">
+        <div class="widget-header">
+          <span>📅</span>
+          <h2 data-i18n="widget_title">Bron qilish</h2>
+        </div>
+        <form id="availabilityForm">
+          <div class="form-group">
+            <label for="checkInInput" data-i18n="label_checkin">Kelish sanasi</label>
+            <input type="date" id="checkInInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="checkOutInput" data-i18n="label_checkout">Ketish sanasi</label>
+            <input type="date" id="checkOutInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="guestsInput" data-i18n="label_guests">Mehmonlar soni</label>
+            <select id="guestsInput" class="form-control">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="categoryInput" data-i18n="label_category">Xona toifasi</label>
+            <select id="categoryInput" class="form-control">
+              <option value="all" data-i18n="cat_all">Barcha xonalar</option>
+              <option value="standard">Standard</option>
+              <option value="deluxe">Deluxe</option>
+              <option value="royal_suite">Royal Suite</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-gold" style="width: 100%;" data-i18n="btn_search_rooms">
+            🔍 Bo‘sh xonalarni topish
+          </button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       7 AMENITIES SECTION
+  ======================================================================= -->
+  <section id="amenities" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n="amenities_eyebrow">QULAYLIKLAR</span>
+        <h2 data-i18n="amenities_title">Qirollik darajasidagi xizmatlar</h2>
+        <p data-i18n="amenities_desc">Har bir mehmonimiz uchun 24/7 yuqori darajadagi qulaylik va infratuzilma.</p>
+      </div>
+      <div class="amenities-grid" id="amenitiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ROOMS & LIVE AVAILABILITY SECTION
+  ======================================================================= -->
+  <section id="rooms" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n="rooms_eyebrow">XONALAR</span>
+        <h2 data-i18n="rooms_title">Bizning xonalarimiz</h2>
+        <p id="availabilityBanner" data-i18n="rooms_subtitle">
+          Siz uchun eng qulay va zamonaviy xonalar tayyor.
+        </p>
+      </div>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ABOUT US SECTION
+  ======================================================================= -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85" alt="Royal Hotel Interior" />
+        </div>
+        <div>
+          <span class="section-eyebrow" data-i18n="about_eyebrow">BIZ HAQIMIZDA</span>
+          <h2 style="font-size: 2.45rem; margin-bottom: 0.9rem;" data-i18n="about_title">
+            Sharqona mehmondo‘stlik va zamonaviy hashamat uyg‘unligi
+          </h2>
+          <p style="color: var(--text-muted); margin-bottom: 0.85rem;" data-i18n="about_p1">
+            Royal Hotel — Toshkent markazida joylashgan 5 yulduzli biznes va dam olish mehmonxonasi.
+          </p>
+          <p style="color: var(--text-muted);" data-i18n="about_p2">
+            Panoramali restoran, isitiladigan basseyn, SPA markazi va shaxsiy konsyerj 24/7 xizmatingizda.
+          </p>
+          <div class="about-stats">
+            <div class="stat-box"><strong>5★</strong><span data-i18n="stat_rating">Premium daraja</span></div>
+            <div class="stat-box"><strong>24/7</strong><span data-i18n="stat_service">Konsyerj xizmati</span></div>
+            <div class="stat-box"><strong>4.9/5</strong><span data-i18n="stat_guests">Mehmonlar bahosi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CUSTOMER REVIEWS SECTION (WITH MODERATION & SAMPLE VS VERIFIED)
+  ======================================================================= -->
+  <section id="reviews" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n="reviews_eyebrow">MIJOZLAR FIKRI</span>
+        <h2 data-i18n="reviews_title">Mehmonlarimiz taassurotlari</h2>
+        <p data-i18n="reviews_desc">Barcha yangi sharhlar administrator tekshiruvidan so‘ng e’lon qilinadi.</p>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <div class="booking-widget" style="max-width: 680px; margin: 0 auto;">
+        <h3 style="font-size: 1.6rem; color: var(--gold-light); margin-bottom: 1rem;" data-i18n="review_form_title">
+          Fikr qoldirish
+        </h3>
+        <form id="reviewForm">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
+            <div class="form-group">
+              <label for="revName" data-i18n="label_fullname">Ism-familiyangiz</label>
+              <input type="text" id="revName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="revRating" data-i18n="label_rating">Baho (1–5)</label>
+              <select id="revRating" class="form-control">
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="revRef" data-i18n="label_booking_ref_opt">Bron raqami (ixtiyoriy — tasdiqlangan mehmon belgisi uchun)</label>
+            <input type="text" id="revRef" class="form-control" placeholder="RH-2026-XXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="revComment" data-i18n="label_comment">Sizning izohingiz</label>
+            <textarea id="revComment" class="form-control" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn-gold" data-i18n="btn_submit_review">Sharh yuborish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CONTACT SECTION & INTERACTIVE MAP
+  ======================================================================= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n="contact_eyebrow">ALOQA</span>
+        <h2 data-i18n="contact_title">Biz bilan bog‘laning</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="font-size: 1.7rem; color: var(--gold-light); margin-bottom: 1.1rem;">ROYAL HOTEL</h3>
+          <div class="contact-item">
+            <span>📞</span>
+            <div>
+              <strong data-i18n="contact_phone_label">Telefon:</strong>
+              <div>+998 90 123 45 67</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>✉️</span>
+            <div>
+              <strong>Email:</strong>
+              <div>info@royalhotel.uz</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>📍</span>
+            <div>
+              <strong data-i18n="contact_addr_label">Manzil:</strong>
+              <div id="hotelAddressText">Toshkent, Uzbekistan</div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://t.me/royalhotel_uz" target="_blank" rel="noopener" class="social-pill">Telegram</a>
+            <a href="https://instagram.com/royalhotel.uz" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+            <a href="https://youtube.com/@royalhoteluz" target="_blank" rel="noopener" class="social-pill">YouTube</a>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Royal Hotel Tashkent Location Map"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=69.265%2C41.302%2C69.295%2C41.320&amp;layer=mapnik&amp;marker=41.311081%2C69.279737">
+          </iframe>
+        </div>
+
+        <div class="contact-card">
+          <h3 style="font-size: 1.7rem; color: var(--gold-light); margin-bottom: 1.1rem;" data-i18n="contact_form_title">
+            Xabar yuborish
+          </h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName" data-i18n="label_fullname">Ism-familiyangiz</label>
+              <input type="text" id="contactName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone" data-i18n="label_phone">Telefon raqam</label>
+              <input type="tel" id="contactPhone" class="form-control" placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage" data-i18n="label_message">Xabar matni</label>
+              <textarea id="contactMessage" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-gold" style="width: 100%;" data-i18n="btn_send_message">
+              Yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       BOOKING & RECEIPT MODAL (WITH PAYMENT ARCHITECTURE IN TEST MODE)
+  ======================================================================= -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalRoomTitle" style="font-size: 1.65rem; color: var(--gold-light);">Reservation</h3>
+        <button type="button" class="close-modal" id="closeBookingModal">&times;</button>
+      </div>
+
+      <form id="confirmBookingForm">
+        <input type="hidden" id="modalRoomId" />
+        <div class="receipt-box" id="modalPriceSummary"></div>
+
+        <div class="form-group">
+          <label for="guestNameInput" data-i18n="label_fullname">Ism-familiyangiz *</label>
+          <input type="text" id="guestNameInput" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="guestPhoneInput" data-i18n="label_phone">Telefon raqam *</label>
+          <input type="tel" id="guestPhoneInput" class="form-control" placeholder="+998 90 123 45 67" required />
+        </div>
+        <div class="form-group">
+          <label for="paymentProviderSelect" data-i18n="label_payment_method">To‘lov usuli</label>
+          <select id="paymentProviderSelect" class="form-control">
+            <option value="pay_at_hotel" data-i18n="pay_hotel">Mehmonxonada to‘lash (Joyida)</option>
+            <option value="payme">Payme (Uzbekistan)</option>
+            <option value="click">Click (Uzbekistan)</option>
+            <option value="bank_gateway" data-i18n="pay_bank">Bank kartasi shlyuzi (Uzcard / Humo / Visa)</option>
+          </select>
+        </div>
+        <div class="test-mode-banner" data-i18n="test_mode_notice">
+          TEST MODE: Real online payments require approved Click/Payme merchant credentials. Card numbers and CVVs are never collected or stored.
+        </div>
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 1rem;" data-i18n="btn_confirm_booking">
+          Bronni tasdiqlash
+        </button>
+      </form>
+
+      <div id="bookingReceiptView" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       ADMIN DASHBOARD MODAL (PRICES, BOOKINGS, REVIEWS)
+  ======================================================================= -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 style="font-size: 1.65rem; color: var(--gold-light);">♛ ROYAL HOTEL — Admin Dashboard</h3>
+        <button type="button" class="close-modal" id="closeAdminModal">&times;</button>
+      </div>
+
+      <div id="adminPanelContent">
+        <div class="kpi-grid" id="adminKpis"></div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-atab="tabRooms">Rooms &amp; Prices</button>
+          <button type="button" class="admin-tab-btn" data-atab="tabBookings">Bookings</button>
+          <button type="button" class="admin-tab-btn" data-atab="tabReviews">Reviews</button>
+        </div>
+
+        <div id="tabRooms" class="admin-pane table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Name (UZ / EN)</th>
+                <th>Price / Night (UZS)</th>
+                <th>Units</th>
+                <th>Save</th>
+              </tr>
+            </thead>
+            <tbody id="adminRoomsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="tabBookings" class="admin-pane table-wrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Dates</th>
+                <th>Total (UZS)</th>
+                <th>Booking</th>
+                <th>Payment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="tabReviews" class="admin-pane table-wrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Badge</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminReviewsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 ROYAL HOTEL — Stay Like Royalty.</div>
+      <div>Tashkent, Uzbekistan • +998 90 123 45 67 • info@royalhotel.uz</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastMsg" role="status"></div>
+
+  <script>
+    /* =========================================================================
+       TRANSLATIONS (UZ / RU / EN)
+    ========================================================================= */
+    const TRANSLATIONS = {
+      uz: {
+        nav_home: 'Bosh sahifa',
+        nav_rooms: 'Xonalar',
+        nav_amenities: 'Qulayliklar',
+        nav_about: 'Biz haqimizda',
+        nav_reviews: 'Mijozlar fikri',
+        nav_contact: 'Aloqa',
+        btn_login: 'Kirish',
+        hero_title: 'Royal Hotel — Qulaylik va hashamat bir joyda',
+        hero_subtitle: 'Eng yaxshi dam olish, qulay sharoit va professional xizmat siz uchun!',
+        cta_book: 'Xonani bron qilish →',
+        cta_explore: 'Xonalarni ko‘rish',
+        widget_title: 'Bron qilish',
+        label_checkin: 'Kelish sanasi',
+        label_checkout: 'Ketish sanasi',
+        label_guests: 'Mehmonlar soni',
+        label_category: 'Xona toifasi',
+        cat_all: 'Barcha xonalar',
+        btn_search_rooms: '🔍 Bo‘sh xonalarni topish',
+        amenities_eyebrow: 'QULAYLIKLAR',
+        amenities_title: 'Qirollik darajasidagi xizmatlar',
+        amenities_desc: 'Har bir mehmonimiz uchun 24/7 yuqori darajadagi qulaylik va infratuzilma.',
+        rooms_eyebrow: 'XONALAR',
+        rooms_title: 'Bizning xonalarimiz',
+        rooms_subtitle: 'Siz uchun eng qulay va zamonaviy xonalar tayyor.',
+        per_night: 'so‘m / kecha',
+        btn_book_now: 'Bron qilish',
+        guests_unit: 'kishi',
+        avail_unit: 'ta bo‘sh',
+        sold_out: 'Band',
+        about_eyebrow: 'BIZ HAQIMIZDA',
+        about_title: 'Sharqona mehmondo‘stlik va zamonaviy hashamat uyg‘unligi',
+        about_p1: 'Royal Hotel — Toshkent markazida joylashgan 5 yulduzli biznes va dam olish mehmonxonasi.',
+        about_p2: 'Panoramali restoran, isitiladigan basseyn, SPA markazi va shaxsiy konsyerj 24/7 xizmatingizda.',
+        stat_rating: 'Premium daraja',
+        stat_service: 'Konsyerj xizmati',
+        stat_guests: 'Mehmonlar bahosi',
+        reviews_eyebrow: 'MIJOZLAR FIKRI',
+        reviews_title: 'Mehmonlarimiz taassurotlari',
+        reviews_desc: 'Barcha yangi sharhlar administrator tekshiruvidan so‘ng e’lon qilinadi.',
+        badge_sample: 'Namuna sharh',
+        badge_verified: 'Tasdiqlangan mehmon',
+        review_form_title: 'Fikr qoldirish',
+        label_fullname: 'Ism-familiyangiz',
+        label_rating: 'Baho (1–5)',
+        label_booking_ref_opt: 'Bron raqami (ixtiyoriy — tasdiqlangan mehmon belgisi uchun)',
+        label_comment: 'Sizning izohingiz',
+        btn_submit_review: 'Sharh yuborish',
+        contact_eyebrow: 'ALOQA',
+        contact_title: 'Biz bilan bog‘laning',
+        contact_phone_label: 'Telefon:',
+        contact_addr_label: 'Manzil:',
+        contact_form_title: 'Xabar yuborish',
+        label_phone: 'Telefon raqam',
+        label_message: 'Xabar matni',
+        btn_send_message: 'Yuborish',
+        label_payment_method: 'To‘lov usuli',
+        pay_hotel: 'Mehmonxonada to‘lash (Joyida)',
+        pay_bank: 'Bank kartasi shlyuzi (Uzcard / Humo / Visa)',
+        btn_confirm_booking: 'Bronni tasdiqlash',
+        err_dates: 'Ketish sanasi kelish sanasidan keyin bo‘lishi kerak.',
+        err_overlap: 'Tanlangan sanalar uchun bu xona toifasida bo‘sh joy qolmagan.',
+        err_fields: 'Iltimos, barcha majburiy maydonlarni to‘ldiring.',
+        nights_label: 'kecha',
+        total_label: 'Jami summa',
+        receipt_title: 'Bron tasdiqlandi!',
+        receipt_ref: 'Bron raqami',
+        receipt_pay_status: 'To‘lov holati',
+        test_mode_notice: 'TEST REJIMI: Haqiqiy to‘lovlar Click/Payme rasmiy kalitlari ulangandan so‘ng ishlaydi. Karta va CVV saqlanmaydi.',
+        review_queued: 'Sharhingiz yuborildi! Administrator tasdiqlagach saytda ko‘rinadi.',
+        contact_sent: 'Xabaringiz yuborildi. Tez orada bog‘lanamiz.'
+      },
+      ru: {
+        nav_home: 'Главная',
+        nav_rooms: 'Номера',
+        nav_amenities: 'Удобства',
+        nav_about: 'О нас',
+        nav_reviews: 'Отзывы',
+        nav_contact: 'Контакты',
+        btn_login: 'Войти',
+        hero_title: 'Royal Hotel — Комфорт и роскошь в одном месте',
+        hero_subtitle: 'Лучший отдых, безупречный комфорт и профессиональный сервис специально для вас!',
+        cta_book: 'Забронировать номер →',
+        cta_explore: 'Смотреть номера',
+        widget_title: 'Бронирование',
+        label_checkin: 'Дата заезда',
+        label_checkout: 'Дата выезда',
+        label_guests: 'Количество гостей',
+        label_category: 'Категория номера',
+        cat_all: 'Все номера',
+        btn_search_rooms: '🔍 Найти свободные номера',
+        amenities_eyebrow: 'УДОБСТВА',
+        amenities_title: 'Сервис королевского уровня',
+        amenities_desc: 'Круглосуточный комфорт и премиальная инфраструктура для каждого гостя.',
+        rooms_eyebrow: 'НОМЕРА',
+        rooms_title: 'Наши номера',
+        rooms_subtitle: 'Для вас подготовлены самые уютные и современные номера.',
+        per_night: 'сум / ночь',
+        btn_book_now: 'Забронировать',
+        guests_unit: 'гостя',
+        avail_unit: 'свободно',
+        sold_out: 'Нет мест',
+        about_eyebrow: 'О НАС',
+        about_title: 'Гармония восточного гостеприимства и современной роскоши',
+        about_p1: 'Royal Hotel — 5-звездочный бизнес- и курортный отель в самом сердце Ташкента.',
+        about_p2: 'Панорамный ресторан, бассейн с подогревом, СПА-центр и консьерж работают 24/7.',
+        stat_rating: 'Премиум класс',
+        stat_service: 'Консьерж-сервис',
+        stat_guests: 'Оценка гостей',
+        reviews_eyebrow: 'ОТЗЫВЫ',
+        reviews_title: 'Впечатления наших гостей',
+        reviews_desc: 'Все новые отзывы публикуются после проверки администратором.',
+        badge_sample: 'Пример отзыва',
+        badge_verified: 'Подтвержденный гость',
+        review_form_title: 'Оставить отзыв',
+        label_fullname: 'Ваше имя и фамилия',
+        label_rating: 'Оценка (1–5)',
+        label_booking_ref_opt: 'Номер брони (необязательно — для статуса подтвержденного гостя)',
+        label_comment: 'Ваш комментарий',
+        btn_submit_review: 'Отправить отзыв',
+        contact_eyebrow: 'КОНТАКТЫ',
+        contact_title: 'Свяжитесь с нами',
+        contact_phone_label: 'Телефон:',
+        contact_addr_label: 'Адрес:',
+        contact_form_title: 'Написать сообщение',
+        label_phone: 'Номер телефона',
+        label_message: 'Текст сообщения',
+        btn_send_message: 'Отправить',
+        label_payment_method: 'Способ оплаты',
+        pay_hotel: 'Оплата в отеле при заезде',
+        pay_bank: 'Банковский шлюз (Uzcard / Humo / Visa)',
+        btn_confirm_booking: 'Подтвердить бронь',
+        err_dates: 'Дата выезда должна быть позже даты заезда.',
+        err_overlap: 'На выбранные даты свободных номеров этой категории нет.',
+        err_fields: 'Пожалуйста, заполните все обязательные поля.',
+        nights_label: 'ночей',
+        total_label: 'Итоговая сумма',
+        receipt_title: 'Бронирование подтверждено!',
+        receipt_ref: 'Номер брони',
+        receipt_pay_status: 'Статус оплаты',
+        test_mode_notice: 'ТЕСТОВЫЙ РЕЖИМ: Реальная оплата подключается после одобрения Click/Payme. Данные карт не сохраняются.',
+        review_queued: 'Отзыв отправлен на модерацию администратору.',
+        contact_sent: 'Сообщение отправлено. Мы свяжемся с вами в ближайшее время.'
+      },
+      en: {
+        nav_home: 'Home',
+        nav_rooms: 'Rooms',
+        nav_amenities: 'Amenities',
+        nav_about: 'About Us',
+        nav_reviews: 'Reviews',
+        nav_contact: 'Contact',
+        btn_login: 'Login',
+        hero_title: 'Royal Hotel — Comfort and Luxury in One Place',
+        hero_subtitle: 'Unrivaled relaxation, bespoke elegance, and five-star hospitality tailored for you.',
+        cta_book: 'Book a Room →',
+        cta_explore: 'Explore Rooms',
+        widget_title: 'Reserve Your Stay',
+        label_checkin: 'Check-in Date',
+        label_checkout: 'Check-out Date',
+        label_guests: 'Number of Guests',
+        label_category: 'Room Category',
+        cat_all: 'All Rooms',
+        btn_search_rooms: '🔍 Check Availability',
+        amenities_eyebrow: 'AMENITIES',
+        amenities_title: 'Royal Standards of Hospitality',
+        amenities_desc: '24/7 curated facilities designed for effortless comfort and wellness.',
+        rooms_eyebrow: 'ROOMS & SUITES',
+        rooms_title: 'Our Signature Accommodations',
+        rooms_subtitle: 'Refined sanctuaries crafted with timeless materials and modern technology.',
+        per_night: 'UZS / night',
+        btn_book_now: 'Book Now',
+        guests_unit: 'guests',
+        avail_unit: 'available',
+        sold_out: 'Sold Out',
+        about_eyebrow: 'ABOUT US',
+        about_title: 'Where Silk Road Hospitality Meets Modern Majesty',
+        about_p1: 'Located in the heart of Tashkent, Royal Hotel is a premier five-star sanctuary for travelers and executives.',
+        about_p2: 'Enjoy panoramic fine dining, a heated indoor pool, spa wellness rituals, and 24-hour concierge service.',
+        stat_rating: 'Luxury Standard',
+        stat_service: 'Concierge Desk',
+        stat_guests: 'Guest Rating',
+        reviews_eyebrow: 'GUEST REVIEWS',
+        reviews_title: 'Voices of Our Guests',
+        reviews_desc: 'All guest submissions undergo administrator moderation prior to publication.',
+        badge_sample: 'Sample Review',
+        badge_verified: 'Verified Guest',
+        review_form_title: 'Share Your Experience',
+        label_fullname: 'Full Name',
+        label_rating: 'Rating (1–5)',
+        label_booking_ref_opt: 'Booking Reference (optional — verifies stay)',
+        label_comment: 'Your Review',
+        btn_submit_review: 'Submit Review',
+        contact_eyebrow: 'CONTACT',
+        contact_title: 'Get in Touch',
+        contact_phone_label: 'Phone:',
+        contact_addr_label: 'Address:',
+        contact_form_title: 'Send an Inquiry',
+        label_phone: 'Phone Number',
+        label_message: 'Message',
+        btn_send_message: 'Send Message',
+        label_payment_method: 'Payment Method',
+        pay_hotel: 'Pay at Hotel (Upon Arrival)',
+        pay_bank: 'Bank Card Gateway (Uzcard / Humo / Visa)',
+        btn_confirm_booking: 'Confirm Reservation',
+        err_dates: 'Check-out date must be after check-in date.',
+        err_overlap: 'No units available for this room category on the selected dates.',
+        err_fields: 'Please fill in all required fields.',
+        nights_label: 'nights',
+        total_label: 'Total Amount',
+        receipt_title: 'Reservation Confirmed!',
+        receipt_ref: 'Booking Reference',
+        receipt_pay_status: 'Payment Status',
+        test_mode_notice: 'TEST MODE: Live payments activate upon Click/Payme merchant approval. Card numbers and CVVs are never stored.',
+        review_queued: 'Review submitted! It will appear once approved by an administrator.',
+        contact_sent: 'Your message has been received by our concierge team.'
+      }
+    };
+
+    const AMENITIES = [
+      {
+        icon: '👑',
+        uz: ['Hashamatli xonalar', 'Ortopedik karavotlar va panoramali manzara'],
+        ru: ['Роскошные номера', 'Ортопедические кровати и панорамный вид'],
+        en: ['Luxury Rooms', 'Orthopedic King beds and panoramic views']
+      },
+      {
+        icon: '🍽️',
+        uz: ['Restoran', 'Milliy va Yevropa oshxonasining sara taomlari'],
+        ru: ['Ресторан', 'Блюда национальной и европейской кухни'],
+        en: ['Restaurant', 'Curated Uzbek & international fine dining']
+      },
+      {
+        icon: '🏊',
+        uz: ['Basseyn', 'Yil davomida isitiladigan yopiq suzish havzasi'],
+        ru: ['Бассейн', 'Крытый бассейн с круглогодичным подогревом'],
+        en: ['Swimming Pool', 'Heated indoor pool with lounge deck']
+      },
+      {
+        icon: '🪷',
+        uz: ['Spa va Wellness', 'Sauna, hammom va professional massaj'],
+        ru: ['Спа и Wellness', 'Сауна, хаммам и профессиональный массаж'],
+        en: ['Spa & Wellness', 'Sauna, hammam, and restorative spa rituals']
+      },
+      {
+        icon: '🏋️',
+        uz: ['Sport zali', 'Zamonaviy kardio va kuch trenajyorlari 24/7'],
+        ru: ['Фитнес-центр', 'Современные тренажеры 24/7'],
+        en: ['Fitness Center', '24/7 modern strength and cardio studio']
+      },
+      {
+        icon: '📶',
+        uz: ['Bepul Wi-Fi', 'Mehmonxona bo‘ylab yuqori tezlikdagi internet'],
+        ru: ['Бесплатный Wi-Fi', 'Высокоскоростной интернет на всей территории'],
+        en: ['Free Wi-Fi', 'High-speed fiber Wi-Fi across the hotel']
+      },
+      {
+        icon: '🚘',
+        uz: ['Avtoturargoh', '24/7 qo‘riqlanadigan bepul avtoturargoh'],
+        ru: ['Парковка', 'Круглосуточно охраняемая бесплатная парковка'],
+        en: ['Parking', 'Complimentary 24/7 secured parking']
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+    ========================================================================= */
+    let lang = 'uz';
+    let rooms = [
+      {
+        id: 1,
+        category_key: 'standard',
+        badge: 'Premium',
+        title_uz: 'Standart xona',
+        title_ru: 'Стандартный номер',
+        title_en: 'Standard Room',
+        desc_uz: 'Zamonaviy dizayn, ortopedik karavot, tezkor Wi-Fi va shahar manzarali shinam xona.',
+        desc_ru: 'Уютный номер с современным дизайном, ортопедической кроватью и Wi-Fi.',
+        desc_en: 'Contemporary room featuring a King bed, smart climate control, and city views.',
+        price_uzs: 650000,
+        max_guests: 2,
+        total_units: 8,
+        tags: ['Wi-Fi', 'King Bed', 'Smart TV', 'Mini Bar'],
+        image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        id: 2,
+        category_key: 'deluxe',
+        badge: 'Luxury',
+        title_uz: 'Deluxe xona',
+        title_ru: 'Номер Делюкс',
+        title_en: 'Deluxe Room',
+        desc_uz: 'Keng dam olish zonasi, panoramali derazalar va marmar hammomga ega hashamatli xona.',
+        desc_ru: 'Роскошный номер с лаунж-зоной, панорамными окнами и мраморной ванной.',
+        desc_en: 'Spacious luxury room with lounge seating, panoramic windows, and marble bath.',
+        price_uzs: 950000,
+        max_guests: 3,
+        total_units: 5,
+        tags: ['Wi-Fi', 'Lounge Sofa', 'Breakfast', 'Rain Shower'],
+        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        id: 3,
+        category_key: 'royal_suite',
+        badge: 'VIP',
+        title_uz: 'Royal Suite',
+        title_ru: 'Королевский Люкс',
+        title_en: 'Royal Suite',
+        desc_uz: 'Ikki xonali qirollik apartamenti: jakuzi, alohida mehmonxona va VIP konsyerj xizmati.',
+        desc_ru: 'Двухкомнатные апартаменты с джакузи, гостиной и VIP-консьержем.',
+        desc_en: 'Two-room royal suite featuring a private salon, jacuzzi, and VIP concierge.',
+        price_uzs: 1500000,
+        max_guests: 4,
+        total_units: 3,
+        tags: ['VIP Butler', 'Jacuzzi', 'Private Salon', 'Airport Transfer'],
+        image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85'
+      }
+    ];
+
+    let bookings = [
+      {
+        ref: 'RH-2026-8A41C2',
+        roomId: 2,
+        roomTitle: 'Deluxe Room',
+        guestName: 'Dilshod Karimov',
+        guestPhone: '+998 90 555 11 22',
+        checkIn: '2026-12-02',
+        checkOut: '2026-12-04',
+        nights: 2,
+        totalAmount: 1900000,
+        bookingStatus: 'confirmed',
+        paymentStatus: 'paid',
+        provider: 'payme',
+        testMode: true
+      }
+    ];
+
+    let reviews = [
+      {
+        id: 1,
+        guestName: 'Azizbek T.',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=180&q=80',
+        rating: 5,
+        text_uz: 'Royal Hotel – eng yaxshi mehmonxona! Xizmat darajasi a’lo, muhit juda chiroyli.',
+        text_ru: 'Royal Hotel – лучший отель! Сервис на высоте, атмосфера невероятная.',
+        text_en: 'Royal Hotel is unmatched! Five-star hospitality and regal evening atmosphere.',
+        isSample: true,
+        isVerified: false,
+        status: 'approved'
+      },
+      {
+        id: 2,
+        guestName: 'Malika R.',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=180&q=80',
+        rating: 5,
+        text_uz: 'Spa zonasi va kechki restoran taomlari hayratlanarli. Oilaviy dam olish uchun a’lo.',
+        text_ru: 'Спа-зона и ресторан восхитительны. Идеально для семейного отдыха.',
+        text_en: 'The spa rituals and fine dining exceeded every expectation.',
+        isSample: true,
+        isVerified: false,
+        status: 'approved'
+      }
+    ];
+
+    /* =========================================================================
+       HELPERS & DATE OVERLAP ENGINE
+    ========================================================================= */
+    function formatUZS(num) {
+      return Number(num).toLocaleString('ru-RU');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function datesOverlap(aStart, aEnd, bStart, bEnd) {
+      return aStart < bEnd && aEnd > bStart;
+    }
+
+    function getAvailableUnits(room, checkIn, checkOut) {
+      const overlappingCount = bookings.filter(
+        (b) =>
+          b.roomId === room.id &&
+          b.bookingStatus !== 'cancelled' &&
+          datesOverlap(checkIn, checkOut, b.checkIn, b.checkOut)
+      ).length;
+      return Math.max(room.total_units - overlappingCount, 0);
+    }
+
+    function initDates() {
+      const now = new Date();
+      const t1 = new Date(now);
+      t1.setDate(now.getDate() + 1);
+      const t2 = new Date(now);
+      t2.setDate(now.getDate() + 2);
+      const fmt = (d) => d.toISOString().split('T')[0];
+
+      const inEl = document.getElementById('checkInInput');
+      const outEl = document.getElementById('checkOutInput');
+      inEl.min = fmt(now);
+      inEl.value = fmt(t1);
+      outEl.min = fmt(t1);
+      outEl.value = fmt(t2);
+    }
+
+    /* =========================================================================
+       RENDER FUNCTIONS
+    ========================================================================= */
+    function applyLanguage() {
+      const dict = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderAmenities();
+      renderRooms();
+      renderReviews();
+    }
+
+    function renderAmenities() {
+      const grid = document.getElementById('amenitiesGrid');
+      grid.innerHTML = AMENITIES.map((a) => {
+        const [title, desc] = a[lang];
+        return `
+          <article class="amenity-card">
+            <div class="amenity-icon">${a.icon}</div>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderRooms() {
+      const dict = TRANSLATIONS[lang];
+      const checkIn = document.getElementById('checkInInput').value;
+      const checkOut = document.getElementById('checkOutInput').value;
+      const guests = parseInt(document.getElementById('guestsInput').value, 10) || 1;
+      const category = document.getElementById('categoryInput').value;
+
+      const filtered = rooms.filter(
+        (r) => r.max_guests >= guests && (category === 'all' || r.category_key === category)
+      );
+
+      const grid = document.getElementById('roomsGrid');
+      grid.innerHTML = filtered.map((r) => {
+        const avail = getAvailableUnits(r, checkIn, checkOut);
+        const title = r[`title_${lang}`] || r.title_en;
+        const desc = r[`desc_${lang}`] || r.desc_en;
+
+        return `
+          <article class="room-card">
+            <div class="room-media">
+              <img src="${r.image}" alt="${title}" loading="lazy" />
+              <span class="room-badge">${r.badge}</span>
+              <span class="room-avail-pill ${avail <= 0 ? 'sold-out' : ''}">
+                ${avail > 0 ? `${avail} ${dict.avail_unit}` : dict.sold_out}
+              </span>
+            </div>
+            <div class="room-body">
+              <h3>${title}</h3>
+              <div class="room-meta">
+                <span>👤 ${r.max_guests} ${dict.guests_unit}</span>
+                <span>♛ ${r.category_key.replace('_', ' ').toUpperCase()}</span>
+              </div>
+              <p class="room-desc">${desc}</p>
+              <div class="room-tags">
+                ${r.tags.map((t) => `<span class="room-tag">${t}</span>`).join('')}
+              </div>
+              <div class="room-footer">
+                <div class="room-price">
+                  ${formatUZS(r.price_uzs)}
+                  <small>${dict.per_night}</small>
+                </div>
+                <button
+                  type="button"
+                  class="btn-gold"
+                  ${avail <= 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}
+                  onclick="openBooking(${r.id})">
+                  ${dict.btn_book_now}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderReviews() {
+      const dict = TRANSLATIONS[lang];
+      const approved = reviews.filter((r) => r.status === 'approved');
+      document.getElementById('reviewsGrid').innerHTML = approved.map((rev) => {
+        const comment = rev[`text_${lang}`] || rev.text_en || rev.comment;
+        const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+        const avatar = rev.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&q=80';
+        const badge = rev.isVerified
+          ? `<span class="review-badge badge-verified">✓ ${dict.badge_verified}</span>`
+          : `<span class="review-badge badge-sample">${dict.badge_sample}</span>`;
+
+        return `
+          <article class="review-card">
+            <div class="review-top">
+              <div class="reviewer-info">
+                <img src="${avatar}" alt="${rev.guestName}" class="reviewer-avatar" />
+                <strong>${rev.guestName}</strong>
+              </div>
+              ${badge}
+            </div>
+            <div class="stars">${stars}</div>
+            <p style="color:var(--text-muted);font-size:0.9rem;">“${comment}”</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       BOOKING & RECEIPT WORKFLOW
+    ========================================================================= */
+    window.openBooking = function (roomId) {
+      const dict = TRANSLATIONS[lang];
+      const room = rooms.find((r) => r.id === roomId);
+      const checkIn = document.getElementById('checkInInput').value;
+      const checkOut = document.getElementById('checkOutInput').value;
+      const guests = document.getElementById('guestsInput').value;
+
+      const d1 = new Date(`${checkIn}T00:00:00Z`);
+      const d2 = new Date(`${checkOut}T00:00:00Z`);
+      if (Number.isNaN(d1) || Number.isNaN(d2) || d2 <= d1) {
+        showToast(dict.err_dates);
+        return;
+      }
+
+      const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      const total = room.price_uzs * nights;
+
+      document.getElementById('modalRoomId').value = room.id;
+      document.getElementById('modalRoomTitle').textContent = room[`title_${lang}`] || room.title_en;
+      document.getElementById('confirmBookingForm').style.display = 'block';
+      document.getElementById('bookingReceiptView').style.display = 'none';
+
+      document.getElementById('modalPriceSummary').innerHTML = `
+        <div class="receipt-row"><span>${dict.label_checkin}:</span><strong>${checkIn}</strong></div>
+        <div class="receipt-row"><span>${dict.label_checkout}:</span><strong>${checkOut}</strong></div>
+        <div class="receipt-row"><span>${dict.label_guests}:</span><strong>${guests}</strong></div>
+        <div class="receipt-row"><span>${formatUZS(room.price_uzs)} × ${nights} ${dict.nights_label}:</span><strong class="gold-text">${formatUZS(total)} UZS</strong></div>
+      `;
+
+      document.getElementById('bookingModal').classList.add('open');
+    };
+
+    /* =========================================================================
+       ADMIN DASHBOARD (LIVE EDIT OF PRICES, BOOKINGS & REVIEWS)
+    ========================================================================= */
+    function renderAdminDashboard() {
+      const paidTotal = bookings
+        .filter((b) => b.paymentStatus === 'paid')
+        .reduce((sum, b) => sum + b.totalAmount, 0);
+
+      document.getElementById('adminKpis').innerHTML = `
+        <div class="kpi-card"><small>Total Bookings</small><strong>${bookings.length}</strong></div>
+        <div class="kpi-card"><small>Confirmed</small><strong>${bookings.filter((b) => b.bookingStatus === 'confirmed').length}</strong></div>
+        <div class="kpi-card"><small>Paid Revenue (UZS)</small><strong>${formatUZS(paidTotal)}</strong></div>
+        <div class="kpi-card"><small>Pending Reviews</small><strong>${reviews.filter((r) => r.status === 'pending').length}</strong></div>
+      `;
+
+      document.getElementById('adminRoomsBody').innerHTML = rooms.map((r) => `
+        <tr>
+          <td><strong>${r.category_key}</strong></td>
+          <td>${r.title_uz} / ${r.title_en}</td>
+          <td><input type="number" id="admPrice_${r.id}" class="form-control" style="width:140px;" value="${r.price_uzs}" /></td>
+          <td><input type="number" id="admUnits_${r.id}" class="form-control" style="width:80px;" value="${r.total_units}" /></td>
+          <td><button type="button" class="btn-sm" onclick="adminSaveRoom(${r.id})">Save</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adminBookingsBody').innerHTML = bookings.map((b) => `
+        <tr>
+          <td><strong class="gold-text">${b.ref}</strong></td>
+          <td>${b.guestName}<br/><small style="color:var(--text-muted);">${b.guestPhone}</small></td>
+          <td>${b.roomTitle}</td>
+          <td>${b.checkIn} → ${b.checkOut}</td>
+          <td>${formatUZS(b.totalAmount)}</td>
+          <td><span class="status-pill">${b.bookingStatus}</span></td>
+          <td><span class="status-pill">${b.paymentStatus}</span></td>
+          <td style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" onclick="adminSetBooking('${b.ref}','confirmed','paid')">Confirm &amp; Paid</button>
+            <button type="button" class="btn-sm" onclick="adminSetBooking('${b.ref}','cancelled','refunded')">Cancel</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adminReviewsBody').innerHTML = reviews.map((rev) => `
+        <tr>
+          <td>${rev.guestName}</td>
+          <td>${'★'.repeat(rev.rating)}</td>
+          <td>${rev[`text_${lang}`] || rev.text_en || rev.comment}</td>
+          <td>${rev.isVerified ? 'Verified' : (rev.isSample ? 'Sample' : 'Guest')}</td>
+          <td><span class="status-pill">${rev.status}</span></td>
+          <td>
+            <button type="button" class="btn-sm" onclick="adminModerateReview(${rev.id}, 'approved')">Approve</button>
+            <button type="button" class="btn-sm" onclick="adminModerateReview(${rev.id}, 'rejected')">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.adminSaveRoom = function (roomId) {
+      const newPrice = parseInt(document.getElementById(`admPrice_${roomId}`).value, 10);
+      const newUnits = parseInt(document.getElementById(`admUnits_${roomId}`).value, 10);
+      if (Number.isNaN(newPrice) || newPrice <= 0 || Number.isNaN(newUnits) || newUnits < 0) {
+        showToast('Enter valid price and room units.');
+        return;
+      }
+      const room = rooms.find((r) => r.id === roomId);
+      room.price_uzs = newPrice;
+      room.total_units = newUnits;
+      renderRooms();
+      renderAdminDashboard();
+      showToast(`${room.title_en} updated (${formatUZS(newPrice)} UZS).`);
+    };
+
+    window.adminSetBooking = function (ref, bStatus, pStatus) {
+      const b = bookings.find((item) => item.ref === ref);
+      if (!b) return;
+      b.bookingStatus = bStatus;
+      b.paymentStatus = pStatus;
+      renderRooms();
+      renderAdminDashboard();
+      showToast(`Reservation ${ref} updated.`);
+    };
+
+    window.adminModerateReview = function (id, status) {
+      const rev = reviews.find((item) => item.id === id);
+      if (!rev) return;
+      rev.status = status;
+      renderReviews();
+      renderAdminDashboard();
+      showToast(`Review ${status}.`);
+    };
+
+    /* =========================================================================
+       EVENT LISTENERS
+    ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      initDates();
+      applyLanguage();
+
+      // Language buttons
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          lang = btn.dataset.lang;
+          applyLanguage();
+        });
+      });
+
+      // Mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mainNav').classList.toggle('open');
+      });
+
+      // Hero slider
+      let slideIdx = 0;
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.slider-dot');
+      function showSlide(i) {
+        slides[slideIdx].classList.remove('active');
+        dots[slideIdx].classList.remove('active');
+        slideIdx = i;
+        slides[slideIdx].classList.add('active');
+        dots[slideIdx].classList.add('active');
+      }
+      dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+      setInterval(() => showSlide((slideIdx + 1) % slides.length), 6000);
+
+      // Availability search
+      document.getElementById('availabilityForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dict = TRANSLATIONS[lang];
+        const checkIn = document.getElementById('checkInInput').value;
+        const checkOut = document.getElementById('checkOutInput').value;
+        if (new Date(checkOut) <= new Date(checkIn)) {
+          showToast(dict.err_dates);
+          return;
+        }
+        renderRooms();
+        document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Confirm booking form
+      document.getElementById('confirmBookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dict = TRANSLATIONS[lang];
+        const roomId = Number(document.getElementById('modalRoomId').value);
+        const room = rooms.find((r) => r.id === roomId);
+        const guestName = document.getElementById('guestNameInput').value.trim();
+        const guestPhone = document.getElementById('guestPhoneInput').value.trim();
+        const provider = document.getElementById('paymentProviderSelect').value;
+        const checkIn = document.getElementById('checkInInput').value;
+        const checkOut = document.getElementById('checkOutInput').value;
+
+        if (!guestName || guestPhone.length < 7) {
+          showToast(dict.err_fields);
+          return;
+        }
+
+        if (getAvailableUnits(room, checkIn, checkOut) <= 0) {
+          showToast(dict.err_overlap);
+          return;
+        }
+
+        const nights = Math.round((new Date(`${checkOut}T00:00:00Z`) - new Date(`${checkIn}T00:00:00Z`)) / 86400000);
+        const totalAmount = room.price_uzs * nights;
+        const ref = `RH-2026-${Math.random().toString(16).slice(2, 8).toUpperCase()}`;
+
+        const record = {
+          ref,
+          roomId: room.id,
+          roomTitle: room[`title_${lang}`] || room.title_en,
+          guestName,
+          guestPhone,
+          checkIn,
+          checkOut,
+          nights,
+          totalAmount,
+          bookingStatus: 'pending',
+          paymentStatus: 'pending',
+          provider,
+          testMode: provider !== 'pay_at_hotel'
+        };
+        bookings.unshift(record);
+        renderRooms();
+
+        document.getElementById('confirmBookingForm').style.display = 'none';
+        const receipt = document.getElementById('bookingReceiptView');
+        receipt.style.display = 'block';
+        receipt.innerHTML = `
+          <div style="text-align:center;margin-bottom:0.8rem;">
+            <div style="font-size:2.2rem;">♛</div>
+            <h3 style="color:var(--success);font-size:1.65rem;">${dict.receipt_title}</h3>
+          </div>
+          <div class="receipt-box">
+            <div class="receipt-row"><span>${dict.receipt_ref}:</span><strong class="gold-text">${ref}</strong></div>
+            <div class="receipt-row"><span>${dict.label_fullname}:</span><strong>${guestName}</strong></div>
+            <div class="receipt-row"><span>${dict.label_checkin} → ${dict.label_checkout}:</span><strong>${checkIn} → ${checkOut}</strong></div>
+            <div class="receipt-row"><span>${dict.total_label}:</span><strong>${formatUZS(totalAmount)} UZS</strong></div>
+            <div class="receipt-row"><span>${dict.receipt_pay_status}:</span><strong style="text-transform:uppercase;">PENDING (${provider})</strong></div>
+          </div>
+          ${record.testMode ? `<div class="test-mode-banner">${dict.test_mode_notice}</div>` : ''}
+          <button type="button" class="btn-gold" style="width:100%;margin-top:1.1rem;" onclick="document.getElementById('bookingModal').classList.remove('open')">OK</button>
+        `;
+      });
+
+      document.getElementById('closeBookingModal').addEventListener('click', () => {
+        document.getElementById('bookingModal').classList.remove('open');
+      });
+
+      // Review form
+      document.getElementById('reviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dict = TRANSLATIONS[lang];
+        const guestName = document.getElementById('revName').value.trim();
+        const rating = parseInt(document.getElementById('revRating').value, 10);
+        const refInput = document.getElementById('revRef').value.trim().toUpperCase();
+        const comment = document.getElementById('revComment').value.trim();
+
+        if (!guestName || comment.length < 5) {
+          showToast(dict.err_fields);
+          return;
+        }
+
+        const isVerified = bookings.some((b) => b.ref === refInput);
+        reviews.unshift({
+          id: Date.now(),
+          guestName,
+          rating,
+          comment,
+          text_uz: comment,
+          text_ru: comment,
+          text_en: comment,
+          isSample: false,
+          isVerified,
+          status: 'pending'
+        });
+
+        e.target.reset();
+        showToast(dict.review_queued);
+      });
+
+      // Contact form
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast(TRANSLATIONS[lang].contact_sent);
+      });
+
+      // Admin Modal & Tabs
+      document.getElementById('openAdminBtn').addEventListener('click', () => {
+        renderAdminDashboard();
+        document.getElementById('adminModal').classList.add('open');
+      });
+      document.getElementById('closeAdminModal').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.remove('open');
+      });
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.admin-pane').forEach((p) => (p.style.display = 'none'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.atab).style.display = 'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
